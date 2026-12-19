@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibe Music Player</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <h2 class="logo">♫ NHJ MUSIC HUB</h2>
+
+        <nav>
+            <a class="active" href="#">⌂ Home</a>
+            <a href="#search">⌕ Search</a>
+            <a href="#playlist">▤ Your Library</a>
+        </nav>
+
+        <div class="premium">
+            <h3>Upgrade your music</h3>
+            <p>Enjoy your favourite music experience.</p>
+            <button>Explore Music</button>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <header class="topbar">
+            <h2>WEL COME TO NHJ MUSIC HUB</h2>
+            <input
+                type="search"
+                id="search"
+                placeholder="Search songs or artists..."
+            >
+        </header>
+
+        <section class="content">
+
+            <!-- NOW PLAYING -->
+            <div class="player-section">
+
+                <p class="section-label">NOW PLAYING</p>
+
+                <img id="cover" class="cover"
+                     src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=600"
+                     alt="Album cover">
+
+                <div class="song-details">
+                    <div>
+                        <h1 id="title">Dreams</h1>
+                        <p id="artist">Artist Name</p>
+                    </div>
+                    <button id="likeBtn" class="like">♡</button>
+                </div>
+
+                <!-- PROGRESS -->
+                <div class="progress-area">
+                    <input type="range" id="progress"
+                           min="0" max="100" value="0">
+                    <div class="time">
+                        <span id="currentTime">0:00</span>
+                        <span id="duration">0:00</span>
+                    </div>
+                </div>
+
+                <!-- CONTROLS -->
+                <div class="controls">
+                    <button id="shuffleBtn" title="Shuffle">🔀</button>
+                    <button id="prevBtn" title="Previous">⏮</button>
+                    <button id="playBtn" class="play-btn">▶</button>
+                    <button id="nextBtn" title="Next">⏭</button>
+                    <button id="repeatBtn" title="Repeat">🔁</button>
+                </div>
+
+                <!-- VOLUME -->
+                <div class="volume-area">
+                    <span>🔊</span>
+                    <input type="range" id="volume"
+                           min="0" max="1" step="0.01" value="0.7">
+                    <span id="volumeValue">70%</span>
+                </div>
+
+                <label class="autoplay">
+                    <input type="checkbox" id="autoplay" checked>
+                    Autoplay next song
+                </label>
+
+            </div>
+
+            <!-- PLAYLIST -->
+            <div class="playlist-section" id="playlist">
+
+                <div class="playlist-header">
+                    <h2>My Playlist</h2>
+                    <span id="songCount">0 Songs</span>
+                </div>
+
+                <div id="songList" class="song-list"></div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- BOTTOM PLAYER -->
+<footer class="bottom-player">
+
+    <div class="mini-song">
+        <img id="miniCover"
+             src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=100"
+             alt="Album">
+        <div>
+            <h4 id="miniTitle">Dreams</h4>
+            <p id="miniArtist">Artist Name</p>
+        </div>
+    </div>
+
+    <div class="bottom-controls">
+        <button id="bottomPrev">⏮</button>
+        <button id="bottomPlay">▶</button>
+        <button id="bottomNext">⏭</button>
+    </div>
+
+    <div class="bottom-progress">
+        <span id="bottomCurrent">0:00</span>
+        <input type="range" id="bottomProgress"
+               min="0" max="100" value="0">
+        <span id="bottomDuration">0:00</span>
+    </div>
+
+</footer>
+
+<audio id="audio"></audio>
+
+<script src="js/script.js"></script>
+</body>
+</html>
